@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pictures Tell Stories - STD 4 Maths Unit 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: '#FF5722', // Deep Orange
+                    secondary: '#4CAF50', // Green
+                    accent: '#FFC107', // Amber
+                },
+                fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                },
+                boxShadow: {
+                    'soft': '0 8px 20px rgba(0,0,0,0.15)',
+                    'inner-soft': 'inset 0 2px 4px rgba(0,0,0,0.1)',
+                }
+            }
+        }
+    }
+</script>
+<style>
+    body { 
+        background: linear-gradient(180deg, #FBE9E7 0%, #FFCCBC 40%, #ffffff 100%); 
+        min-height: 100vh; 
+        color: #3E2723; 
+    }
+    .screen { display: none; animation: fadeIn 0.3s ease-in-out; }
+    .screen.active { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .btn-gradient-1 { background: linear-gradient(135deg, #FF5722, #D84315); }
+    .btn-gradient-2 { background: linear-gradient(135deg, #4CAF50, #2E7D32); }
+    .btn-gradient-3 { background: linear-gradient(135deg, #2196F3, #1565C0); }
+    .btn-gradient-4 { background: linear-gradient(135deg, #9C27B0, #6A1B9A); }
+    .btn-gradient-5 { background: linear-gradient(135deg, #FF9800, #EF6C00); }
+    .btn-gradient-6 { background: linear-gradient(135deg, #00BCD4, #00838F); }
+    .btn-gradient-7 { background: linear-gradient(135deg, #E91E63, #C2185B); }
+    .btn-gradient-8 { background: linear-gradient(135deg, #607D8B, #455A64); }
+
+    .btn-menu {
+        transition: transform 0.2s, box-shadow 0.2s;
+        box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+    }
+    .btn-menu:active {
+        transform: translateY(4px);
+        box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+    }
+
+    .fillbox {
+        border: 2px solid #FFAB91; border-radius: 8px; padding: 4px 8px;
+        font-family: inherit; font-weight: bold; color: #BF360C;
+        text-align: center; background: white; outline: none;
+    }
+    .fillbox:focus { border-color: #FF5722; }
+
+    .tally-mark {
+        display: inline-block; font-weight: bold; letter-spacing: 2px;
+        font-family: monospace; font-size: 1.5rem; color: #3E2723;
+    }
+    .tally-group { display: inline-block; position: relative; margin-right: 8px; }
+    .tally-group.five::after {
+        content: ''; position: absolute; top: 50%; left: -2px; right: -2px;
+        height: 2px; background: #D84315; transform: rotate(-30deg);
+    }
+
+    @media print {
+        header, .no-print, .btn-menu, .controls, .progress-container, .back-btn { display: none !important; }
+        body { background: white !important; }
+        .content-box { box-shadow: none; border: none; padding: 0; }
+        #unitQPScreen.screen { display: flex !important; }
+        #unitQPScreen .section-header { display: none !important; }
+    }
+</style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white">
+
+<div id="app" class="relative z-10 max-w-5xl mx-auto min-h-screen flex flex-col p-4">
+    <header class="bg-white/95 p-3 sm:p-4 rounded-2xl shadow-soft flex justify-between items-center mb-4 flex-wrap gap-3">
+        <div class="logo-area flex items-center gap-3 cursor-pointer" onclick="showScreen('homeScreen')">
+            <div class="text-3xl sm:text-4xl">📊</div>
+            <div>
+                <h1 class="text-xl sm:text-2xl text-orange-800 font-extrabold">Pictures Tell Stories</h1>
+                <span class="text-xs sm:text-sm bg-green-600 text-white px-2 py-1 rounded-full font-bold">STD 4 · MATHS · UNIT 11</span>
+            </div>
+        </div>
+        <div class="stats-bar flex items-center gap-4 bg-yellow-100 px-4 py-2 rounded-full border-2 border-yellow-500 font-bold text-lg">
+            <div class="stat-item flex items-center gap-1" title="Score">⭐ <span id="valScore">0</span></div>
+        </div>
+        <div class="controls flex gap-2 no-print">
+            <button class="w-10 h-10 bg-white border-2 border-gray-300 rounded-full flex justify-center items-center text-lg shadow-sm hover:scale-110 transition-transform" id="btnAudioToggle" onclick="toggleAudio()" title="Sound">🔊</button>
+            <button class="w-10 h-10 bg-white border-2 border-gray-300 rounded-full flex justify-center items-center text-lg shadow-sm hover:scale-110 transition-transform" onclick="printPage()" title="Print">🖨️</button>
+            <button class="w-10 h-10 bg-white border-2 border-gray-300 rounded-full flex justify-center items-center text-lg shadow-sm hover:scale-110 transition-transform" onclick="showScreen('homeScreen')" title="Home">🏠</button>
+        </div>
+    </header>
+
+    <div id="homeScreen" class="screen flex-col items-center w-full flex-1 active">
+        <div class="home-card bg-white/95 rounded-3xl p-6 sm:p-8 text-center shadow-soft w-full max-w-4xl mx-auto border-4 border-white">
+            <h1 class="text-3xl sm:text-4xl text-orange-800 font-extrabold mb-2">📊 Pictures Tell Stories</h1>
+            <h2 class="text-lg sm:text-xl text-green-700 font-bold mb-4">Unit 11 : Mathematics (STD 4)</h2>
+            <div class="bg-orange-50 border-l-4 border-orange-500 p-3 mx-auto max-w-xl italic text-orange-900 rounded-md font-semibold mb-6">
+                "Let's learn how to collect data and present it using pictures and tables."
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 w-full">
+                <button class="btn-menu btn-gradient-1 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('learn')">
+                    <span class="text-3xl">📖</span> Let's Learn
+                </button>
+                <button class="btn-menu btn-gradient-2 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('activities')">
+                    <span class="text-3xl">🎯</span> Discover
+                </button>
+                <button class="btn-menu btn-gradient-3 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('tables')">
+                    <span class="text-3xl">📋</span> Tables
+                </button>
+                <button class="btn-menu btn-gradient-4 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('tally')">
+                    <span class="text-3xl">||||</span> Tally Marks
+                </button>
+                <button class="btn-menu btn-gradient-5 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('problems')">
+                    <span class="text-3xl">💡</span> Problems
+                </button>
+                <button class="btn-menu btn-gradient-8 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('worksheets')">
+                    <span class="text-3xl">📝</span> Worksheets
+                </button>
+                <button class="btn-menu btn-gradient-6 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="showScreen('quizScreen')">
+                    <span class="text-3xl">❓</span> Quiz
+                </button>
+                <button class="btn-menu btn-gradient-7 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="showScreen('examMenuScreen')">
+                    <span class="text-3xl">📄</span> Exams
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="chooseScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2" id="chooseTitle">Select Category</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-6 shadow-soft w-full max-w-4xl mx-auto border-2 border-white">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="chooseList"></div>
+        </div>
+    </div>
+
+    <div id="examMenuScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2">📄 Exams</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-6 shadow-soft w-full max-w-2xl mx-auto border-2 border-white text-center">
+             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <button class="btn-menu btn-gradient-5 px-4 py-6 rounded-2xl text-xl font-bold text-white flex flex-col items-center justify-center gap-3" onclick="showScreen('modelQPScreen')">
+                    <span class="text-4xl">📋</span> Model Question Paper
+                </button>
+                <button class="btn-menu btn-gradient-6 px-4 py-6 rounded-2xl text-xl font-bold text-white flex flex-col items-center justify-center gap-3" onclick="showScreen('unitQPScreen')">
+                    <span class="text-4xl">📝</span> Unit Test
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="contentScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2" id="contentTitle">Content</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="goBackFromContent()">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-6 shadow-soft w-full max-w-4xl mx-auto border-2 border-white" id="contentBody">
+        </div>
+    </div>
+
+    <div id="quizScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2">❓ Data Collection Quiz</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-6 shadow-soft w-full max-w-3xl mx-auto border-2 border-white">
+            <div id="quizScoreBox" class="hidden bg-yellow-100 border-2 border-yellow-500 rounded-xl p-4 text-center text-xl font-bold mb-4"></div>
+            <div id="quizContainer" class="space-y-4"></div>
+            <div class="text-center mt-6">
+                <button class="bg-gradient-to-r from-orange-500 to-orange-700 text-white px-8 py-3 rounded-full text-xl font-bold shadow-lg hover:scale-105 transition-transform" onclick="submitQuiz()">✅ Submit Answers</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modelQPScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2">📋 Model Question Paper</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('examMenuScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-8 shadow-soft w-full max-w-3xl mx-auto border-2 border-white" id="modelQPContainer"></div>
+    </div>
+
+    <div id="unitQPScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft section-header">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2">📄 Unit Test</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('examMenuScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white rounded-xl p-5 sm:p-10 shadow-soft w-full max-w-4xl mx-auto text-black">
+            <div class="flex justify-center gap-4 mb-6 no-print">
+                <button class="bg-blue-600 text-white px-6 py-2 rounded-lg font-bold shadow hover:bg-blue-700" onclick="window.print()">🖨️ Print</button>
+            </div>
+            <div id="unitQPPaper"></div>
+        </div>
+    </div>
+</div>
+
+<div id="feedbackModal" class="fixed inset-0 bg-black/70 z-50 hidden justify-center items-center p-4">
+    <div class="bg-white rounded-3xl p-8 text-center max-w-sm w-full border-4 border-orange-400 shadow-2xl transform scale-95 transition-transform duration-300" id="modalContent">
+        <div class="text-6xl mb-4" id="modalIcon">🏅</div>
+        <h2 class="text-2xl font-extrabold text-orange-800 mb-2" id="modalTitle">Great!</h2>
+        <p class="text-lg font-semibold text-gray-700 mb-6" id="modalMsg">The answer is correct!</p>
+        <button class="bg-orange-600 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-orange-700 transition-colors" onclick="closeModal()">Continue</button>
+    </div>
+</div>
+
+<script>
+    let state = {
+        score: 0,
+        audioEnabled: true,
+        currentSection: null,
+        lastMenu: null,
+        quizSubmitted: false
+    };
+
+    const CONTENT_DATA = {
+        learn: [
+            { id: 'dh_basics', icon: '📊', title: 'Let\'s Collect Data', desc: 'Present data using pictures' },
+            { id: 'dh_tally', icon: '||||', title: 'Tally Marks', desc: 'Count using lines' }
+        ],
+        activities: [
+            { id: 'act_farm', icon: '🐐', title: 'Agri-Farm Visit', desc: 'Find the number of animals' },
+            { id: 'act_travel', icon: '🚌', title: 'Journey to School', desc: 'Find out how children travel' }
+        ],
+        tables: [
+            { id: 'tbl_trees', icon: '🌳', title: 'Tree is a Boon', desc: 'Tabulate the number of saplings' },
+            { id: 'tbl_books', icon: '📚', title: 'Library Books', desc: 'Find the number of books collected' }
+        ],
+        tally: [
+            { id: 'tally_quiz', icon: '🏆', title: 'Math Quiz', desc: 'Convert points to tally marks' },
+            { id: 'tally_read', icon: '👁️', title: 'Read the Tally', desc: 'Find the number by looking at the marks' }
+        ],
+        problems: [
+            { id: 'prob_farm', icon: '🦆', title: 'Farm Calculations', desc: 'Answer questions by looking at the pictures' }
+        ],
+        worksheets: [
+            { id: 'ws_vehicles', icon: '🚗', title: 'Counting Vehicles', desc: 'Vehicles passing on the road' }
+        ]
+    };
+
+    const NOTES = {
+        dh_basics: [
+            "Pictures help us to understand data easily.",
+            "To represent large numbers, a single picture can stand for more than one item.",
+            "For example, a picture of a book (<span class='text-2xl'>📚</span>) might represent 10 books.",
+            "Then, <span class='text-2xl'>📚📚📚</span> would mean 30 books (3 × 10)."
+        ],
+        dh_tally: [
+            "Tally marks are lines used for easy counting and grouping.",
+            "To represent one (1), a vertical line is used: <span class='tally-mark'>|</span>",
+            "When it reaches five (5), a diagonal line is drawn across four vertical lines: <span class='tally-group five'><span class='tally-mark'>||||</span></span>",
+            "This grouping into fives makes counting much easier."
+        ]
+    };
+
+    const QUIZ_QUESTIONS = [
+        { q: "A picture of a ball (⚽) represents 5 balls. If there are 4 pictures, how many balls are there in total?", options: ["4", "9", "20", "25"], ans: 2 }, 
+        { q: "How many items does the tally mark <span class='tally-group five'><span class='tally-mark'>||||</span></span> represent?", options: ["4", "5", "6", "1"], ans: 1 }, 
+        { q: "How would you write the number 12 using tally marks?", options: ["|||| |||| ||", "||||||||||||", "Five Five Two", "None of these"], ans: 0 },
+        { q: "A picture of a tree (🌳) represents 10 trees. How many pictures are needed to show 40 trees?", options: ["40", "10", "4", "5"], ans: 2 },
+        { q: "Which number does this represent: <span class='tally-group five'><span class='tally-mark'>||||</span></span> <span class='tally-group five'><span class='tally-mark'>||||</span></span> <span class='tally-mark'>|||</span> ?", options: ["13", "14", "10", "15"], ans: 0 }
+    ];
+
+    let audioCtx = null;
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playSound(type) {
+        if (!state.audioEnabled) return;
+        initAudio();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+            osc.type = 'sine'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.3);
+            gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+            osc.start(now); osc.stop(now + 0.4);
+        } else if (type === 'wrong') {
+            osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now); osc.frequency.linearRampToValueAtTime(130, now + 0.3);
+            gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+            osc.start(now); osc.stop(now + 0.35);
+        } else if (type === 'click') {
+            osc.type = 'triangle'; osc.frequency.setValueAtTime(400, now);
+            gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+            osc.start(now); osc.stop(now + 0.08);
+        }
+    }
+
+    function toggleAudio() {
+        state.audioEnabled = !state.audioEnabled;
+        document.getElementById('btnAudioToggle').innerText = state.audioEnabled ? '🔊' : '🔇';
+    }
+
+    function showScreen(id) {
+        playSound('click');
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if(id === 'quizScreen') renderQuiz();
+        if(id === 'modelQPScreen') renderModelQP();
+        if(id === 'unitQPScreen') renderUnitQP();
+    }
+
+    function goBackFromContent() {
+        if(state.lastMenu) openChoose(state.lastMenu);
+        else showScreen('homeScreen');
+    }
+
+    function openChoose(section) {
+        state.lastMenu = section;
+        state.currentSection = section;
+        
+        const titles = {
+            'learn': '📖 Let\'s Learn',
+            'activities': '🎯 Discover',
+            'tables': '📋 Tables',
+            'tally': '|||| Tally Marks',
+            'problems': '💡 Problems',
+            'worksheets': '📝 Worksheets'
+        };
+        
+        document.getElementById('chooseTitle').innerText = titles[section] || 'Category';
+        const list = document.getElementById('chooseList');
+        list.innerHTML = '';
+        
+        CONTENT_DATA[section].forEach(item => {
+            const btn = document.createElement('button');
+            btn.className = "bg-white border-4 border-orange-100 rounded-2xl p-4 flex items-center gap-4 hover:border-orange-400 hover:bg-orange-50 transition-all text-left shadow-sm";
+            btn.onclick = () => renderContent(item.id, item.title);
+            btn.innerHTML = `
+                <div class="text-4xl">${item.icon}</div>
+                <div>
+                    <div class="text-xl font-bold text-orange-900">${item.title}</div>
+                    <div class="text-sm text-gray-600 font-semibold">${item.desc}</div>
+                </div>
+            `;
+            list.appendChild(btn);
+        });
+        showScreen('chooseScreen');
+    }
+
+    function getTallyHtml(num) {
+        let html = '';
+        let fives = Math.floor(num / 5);
+        let ones = num % 5;
+        for (let i = 0; i < fives; i++) {
+            html += `<span class="tally-group five"><span class="tally-mark">||||</span></span>`;
+        }
+        if (ones > 0) {
+            html += `<span class="tally-group"><span class="tally-mark">`;
+            for(let i=0; i<ones; i++) html += '|';
+            html += `</span></span>`;
+        }
+        return html;
+    }
+
+    function renderContent(id, title) {
+        document.getElementById('contentTitle').innerText = title;
+        const body = document.getElementById('contentBody');
+        body.innerHTML = '';
+
+        if(['dh_basics', 'dh_tally'].includes(id)) {
+            const notes = NOTES[id];
+            let html = `<div class="space-y-4">`;
+            notes.forEach(note => { html += `<div class="bg-orange-50 border-l-4 border-orange-500 p-4 rounded-r-lg text-lg font-semibold text-orange-900">${note}</div>`; });
+            html += `</div>`;
+            body.innerHTML = html;
+        } 
+        else if (id === 'act_farm') renderActFarm(body);
+        else if (id === 'act_travel') renderActTravel(body);
+        else if (id === 'tbl_trees') renderTblTrees(body);
+        else if (id === 'tbl_books') renderTblBooks(body);
+        else if (id === 'tally_quiz') renderTallyQuiz(body);
+        else if (id === 'tally_read') renderTallyRead(body);
+        else if (id === 'prob_farm') renderProbFarm(body);
+        else if (id === 'ws_vehicles') renderWsVehicles(body);
+
+        showScreen('contentScreen');
+    }
+
+    function renderActFarm(container) {
+        container.innerHTML = `
+            <div class="bg-yellow-50 border-4 border-yellow-200 rounded-2xl p-4 sm:p-6">
+                <h3 class="text-2xl font-bold text-yellow-800 text-center mb-4">🐐 Animals in the Agri-Farm</h3>
+                <p class="text-center font-semibold text-gray-700 mb-6">Count the number of animals in Chellakkad Agri-Farm and complete the table.</p>
+                
+                <div class="grid grid-cols-2 gap-4 mb-6 text-center text-4xl">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-yellow-100">🐐🐐🐐🐐🐐<br>🐐🐐🐐🐐🐐<br>🐐🐐</div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-yellow-100">🐃🐃<br>🐃🐃<br>🐃🐃</div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-yellow-100">🐓🐓🐓🐓<br>🐓🐓🐓🐓<br>🐓🐓🐓🐓</div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-yellow-100">🦆🦆🦆<br>🦆🦆🦆<br>🦆🦆</div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-yellow-100 col-span-2">🐕🐕🐕🐕</div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse bg-white rounded-xl overflow-hidden shadow-sm font-bold text-gray-800">
+                        <thead><tr class="bg-yellow-200 text-yellow-900"><th class="p-3 border-b-2">Animal</th><th class="p-3 border-b-2">Count</th></tr></thead>
+                        <tbody>
+                            <tr class="border-b"><td class="p-3">Goat 🐐</td><td class="p-3"><input type="number" id="af1" class="fillbox w-20"></td></tr>
+                            <tr class="border-b"><td class="p-3">Buffalo 🐃</td><td class="p-3"><input type="number" id="af2" class="fillbox w-20"></td></tr>
+                            <tr class="border-b"><td class="p-3">Hen 🐓</td><td class="p-3"><input type="number" id="af3" class="fillbox w-20"></td></tr>
+                            <tr class="border-b"><td class="p-3">Duck 🦆</td><td class="p-3"><input type="number" id="af4" class="fillbox w-20"></td></tr>
+                            <tr class="border-b"><td class="p-3">Dog 🐕</td><td class="p-3"><input type="number" id="af5" class="fillbox w-20"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center mt-6">
+                    <button class="bg-yellow-500 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-yellow-600 shadow" onclick="checkActFarm()">Check Answers</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkActFarm() {
+        const ans = [12, 6, 12, 8, 4];
+        let allCorrect = true;
+        ans.forEach((val, i) => {
+            const input = document.getElementById(`af${i+1}`);
+            if(input && parseInt(input.value) === val) { input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9'; }
+            else if (input) { input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+        });
+        if(allCorrect) handleCorrect("Correct! All counts are right."); else handleWrong();
+    }
+
+    function renderActTravel(container) {
+         container.innerHTML = `
+            <div class="bg-blue-50 border-4 border-blue-200 rounded-2xl p-4 sm:p-6">
+                <h3 class="text-2xl font-bold text-blue-800 text-center mb-4">🚌 Journey to School</h3>
+                <p class="text-center font-bold text-red-600 bg-white p-2 rounded-lg mb-4">A picture of a child (👧/👦) represents 5 children.</p>
+                
+                <div class="overflow-x-auto mb-6">
+                    <table class="w-full text-center border-collapse bg-white rounded-xl overflow-hidden shadow-sm font-semibold text-gray-800">
+                        <thead class="bg-blue-200 text-blue-900"><tr><th class="p-2 border-b">Vehicle</th><th class="p-2 border-b">Girls</th><th class="p-2 border-b">Boys</th></tr></thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-bold text-left">School Bus 🚌</td>
+                                <td class="p-2 text-2xl">👧👧👧👧👧</td>
+                                <td class="p-2 text-2xl">👦👦👦👦👦👦</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-bold text-left">Auto 🛺</td>
+                                <td class="p-2 text-2xl">👧👧</td>
+                                <td class="p-2 text-2xl">👦👦👦</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-bold text-left">Bicycle 🚲</td>
+                                <td class="p-2 text-2xl">👧</td>
+                                <td class="p-2 text-2xl">👦👦</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="space-y-4 font-bold text-gray-800 bg-blue-100 p-4 rounded-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span>How many girls come by auto? (2 × 5)</span>
+                        <input type="number" id="at1" class="fillbox w-20">
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span>How many boys come by bicycle? (2 × 5)</span>
+                        <input type="number" id="at2" class="fillbox w-20">
+                    </div>
+                     <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span>How many children in total come by school bus? (11 pictures × 5)</span>
+                        <input type="number" id="at3" class="fillbox w-20">
+                    </div>
+                </div>
+
+                <div class="text-center mt-6">
+                    <button class="bg-blue-600 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-blue-700 shadow" onclick="checkActTravel()">Check Answers</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkActTravel() {
+        const ans = [10, 10, 55];
+        let allCorrect = true;
+        ans.forEach((val, i) => {
+            const input = document.getElementById(`at${i+1}`);
+            if(input && parseInt(input.value) === val) { input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9'; }
+            else if (input) { input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+        });
+        if(allCorrect) handleCorrect(); else handleWrong();
+    }
+
+    function renderTblTrees(container) {
+         container.innerHTML = `
+            <div class="bg-green-50 border-4 border-green-300 rounded-2xl p-4 sm:p-6">
+                <h3 class="text-2xl font-bold text-green-800 text-center mb-4">🌳 Tree is a Boon</h3>
+                <p class="text-center font-bold text-red-600 bg-white p-2 rounded-lg mb-4">A picture of a tree (🌲) represents 10 trees.</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse bg-white rounded-xl overflow-hidden shadow-sm font-semibold text-gray-800">
+                        <thead class="bg-green-200 text-green-900"><tr><th class="p-3 border-b">Sapling</th><th class="p-3 border-b text-center">Picture (🌲=10)</th><th class="p-3 border-b">Count</th></tr></thead>
+                        <tbody>
+                            <tr class="border-b"><td class="p-3 font-bold">Mango</td><td class="p-3 text-2xl text-center">🌲🌲🌲🌲🌲🌲🌲🌲🌲</td><td class="p-3"><input type="number" id="tt1" class="fillbox w-20"></td></tr>
+                            <tr class="border-b"><td class="p-3 font-bold">Jackfruit</td><td class="p-3 text-2xl text-center">🌲🌲🌲🌲🌲🌲🌲🌲</td><td class="p-3">80</td></tr>
+                            <tr class="border-b"><td class="p-3 font-bold">Teak</td><td class="p-3 text-2xl text-center">🌲🌲🌲🌲🌲</td><td class="p-3"><input type="number" id="tt2" class="fillbox w-20" placeholder="50"></td></tr>
+                            <tr class="border-b"><td class="p-3 font-bold">Konna</td><td class="p-3 text-2xl text-center">🌲🌲🌲🌲🌲🌲</td><td class="p-3"><input type="number" id="tt3" class="fillbox w-20"></td></tr>
+                            <tr class="border-b"><td class="p-3 font-bold">Sapota</td><td class="p-3 text-2xl text-center">🌲</td><td class="p-3"><input type="number" id="tt4" class="fillbox w-20"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="text-center mt-6">
+                    <button class="bg-green-600 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-green-700 shadow" onclick="checkTblTrees()">Check Answers</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkTblTrees() {
+        const ans = [90, 50, 60, 10];
+        let allCorrect = true;
+        ans.forEach((val, i) => {
+            const input = document.getElementById(`tt${i+1}`);
+            if(input && parseInt(input.value) === val) { input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9'; }
+            else if (input) { input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+        });
+        if(allCorrect) handleCorrect(); else handleWrong();
+    }
+
+    function renderTblBooks(container) {
+         container.innerHTML = `
+            <div class="bg-purple-50 border-4 border-purple-200 rounded-2xl p-4 sm:p-6">
+                <h3 class="text-2xl font-bold text-purple-800 text-center mb-4">📚 Library Books</h3>
+                <p class="text-center font-bold text-red-600 bg-white p-2 rounded-lg mb-4">A picture of a book (📘) represents 10 books.</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse bg-white rounded-xl overflow-hidden shadow-sm font-semibold text-gray-800">
+                        <thead class="bg-purple-200 text-purple-900"><tr><th class="p-3 border-b">Group</th><th class="p-3 border-b text-center">Picture (📘=10)</th><th class="p-3 border-b">Count</th></tr></thead>
+                        <tbody>
+                            <tr class="border-b"><td class="p-3 font-bold text-center">1</td><td class="p-3 text-3xl text-center">📘📘</td><td class="p-3"><input type="number" id="tb1" class="fillbox w-20"></td></tr>
+                            <tr class="border-b"><td class="p-3 font-bold text-center">2</td><td class="p-3 text-3xl text-center">📘📘📘</td><td class="p-3"><input type="number" id="tb2" class="fillbox w-20"></td></tr>
+                            <tr class="border-b"><td class="p-3 font-bold text-center">3</td><td class="p-3 text-3xl text-center">📘📘📘📘</td><td class="p-3"><input type="number" id="tb3" class="fillbox w-20"></td></tr>
+                            <tr class="border-b"><td class="p-3 font-bold text-center">4</td><td class="p-3 text-3xl text-center">📘📘</td><td class="p-3"><input type="number" id="tb4" class="fillbox w-20"></td></tr>
+                            <tr class="border-b"><td class="p-3 font-bold text-center">5</td><td class="p-3 text-3xl text-center">📘📘📘</td><td class="p-3"><input type="number" id="tb5" class="fillbox w-20"></td></tr>
+                            <tr class="border-b"><td class="p-3 font-bold text-center">6</td><td class="p-3 text-3xl text-center">📘📘📘📘📘</td><td class="p-3"><input type="number" id="tb6" class="fillbox w-20"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="space-y-3 font-bold text-gray-800 bg-purple-100 p-4 rounded-xl mt-6 text-sm sm:text-base">
+                    <p>1. How many more books did Group 6 collect compared to Group 1? <input type="number" id="tba1" class="fillbox w-16 ml-2"></p>
+                    <p>2. How many more books should Group 2 collect to equal the number collected by Group 3? <input type="number" id="tba2" class="fillbox w-16 ml-2"></p>
+                </div>
+
+                <div class="text-center mt-6">
+                    <button class="bg-purple-600 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-purple-700 shadow" onclick="checkTblBooks()">Check Answers</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkTblBooks() {
+        const ans = [20, 30, 40, 20, 30, 50];
+        const extraAns = [30, 10]; // 50-20=30, 40-30=10
+        let allCorrect = true;
+        
+        ans.forEach((val, i) => {
+            const input = document.getElementById(`tb${i+1}`);
+            if(input && parseInt(input.value) === val) { input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9'; }
+            else if (input) { input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+        });
+
+        extraAns.forEach((val, i) => {
+            const input = document.getElementById(`tba${i+1}`);
+            if(input && parseInt(input.value) === val) { input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9'; }
+            else if (input) { input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+        });
+
+        if(allCorrect) handleCorrect(); else handleWrong();
+    }
+
+    function renderTallyQuiz(container) {
+         container.innerHTML = `
+            <div class="bg-orange-50 border-4 border-orange-200 rounded-2xl p-4 sm:p-6">
+                <h3 class="text-2xl font-bold text-orange-800 text-center mb-4">🏆 Math Quiz Points</h3>
+                <p class="text-center font-semibold text-gray-700 mb-6">Convert the points obtained by the children into tally marks. (e.g., 5 = |||| with a cross line)</p>
+                
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-orange-100 mb-6 font-bold text-lg space-y-4">
+                     <div class="flex items-center justify-between">
+                        <span>Karan: 8 points = </span>
+                        <span>${getTallyHtml(5)} <span class="tally-group"><span class="tally-mark">|||</span></span></span>
+                    </div>
+                     <div class="flex items-center justify-between">
+                        <span>Nayan: 12 points = </span>
+                        <span>${getTallyHtml(10)} <span class="tally-group"><span class="tally-mark">||</span></span></span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span>Gopu: 15 points = </span>
+                        <span>${getTallyHtml(15)}</span>
+                    </div>
+                </div>
+
+                <div class="bg-orange-100 p-4 rounded-xl border border-orange-300">
+                    <p class="font-bold text-orange-900 mb-2">Test yourself: How would you write 14 in tally marks?</p>
+                    <div class="flex gap-4 flex-wrap">
+                        <label class="flex items-center gap-2 cursor-pointer bg-white p-2 rounded border hover:border-orange-500"><input type="radio" name="tq" value="wrong1"> <span>${getTallyHtml(10)} <span class="tally-group"><span class="tally-mark">|||</span></span></span></label>
+                        <label class="flex items-center gap-2 cursor-pointer bg-white p-2 rounded border hover:border-orange-500"><input type="radio" name="tq" value="correct"> <span>${getTallyHtml(10)} <span class="tally-group"><span class="tally-mark">||||</span></span></span></label>
+                        <label class="flex items-center gap-2 cursor-pointer bg-white p-2 rounded border hover:border-orange-500"><input type="radio" name="tq" value="wrong2"> <span>${getTallyHtml(15)}</span></label>
+                    </div>
+                </div>
+
+                <div class="text-center mt-6">
+                    <button class="bg-orange-600 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-orange-700 shadow" onclick="checkTallyQuiz()">Check Answer</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkTallyQuiz() {
+        const selected = document.querySelector('input[name="tq"]:checked');
+        if(selected && selected.value === 'correct') handleCorrect("Correct! 14 is made up of two groups of 5 and four lines.");
+        else handleWrong();
+    }
+
+    function renderTallyRead(container) {
+         container.innerHTML = `
+            <div class="bg-teal-50 border-4 border-teal-200 rounded-2xl p-4 sm:p-6">
+                <h3 class="text-2xl font-bold text-teal-800 text-center mb-4">👁️ Read the Tally</h3>
+                <p class="text-center font-semibold text-gray-700 mb-6">Read the tally marks given below and write the number.</p>
+                
+                <div class="space-y-4 font-bold text-lg text-gray-800 max-w-md mx-auto">
+                    <div class="flex items-center justify-between bg-white p-4 rounded-xl shadow-sm">
+                        <div>${getTallyHtml(7)}</div>
+                        <input type="number" id="tr1" class="fillbox w-20">
+                    </div>
+                    <div class="flex items-center justify-between bg-white p-4 rounded-xl shadow-sm">
+                        <div>${getTallyHtml(11)}</div>
+                        <input type="number" id="tr2" class="fillbox w-20">
+                    </div>
+                    <div class="flex items-center justify-between bg-white p-4 rounded-xl shadow-sm">
+                        <div>${getTallyHtml(16)}</div>
+                        <input type="number" id="tr3" class="fillbox w-20">
+                    </div>
+                    <div class="flex items-center justify-between bg-white p-4 rounded-xl shadow-sm">
+                        <div>${getTallyHtml(20)}</div>
+                        <input type="number" id="tr4" class="fillbox w-20">
+                    </div>
+                </div>
+
+                <div class="text-center mt-6">
+                    <button class="bg-teal-600 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-teal-700 shadow" onclick="checkTallyRead()">Check Answers</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkTallyRead() {
+        const ans = [7, 11, 16, 20];
+        let allCorrect = true;
+        ans.forEach((val, i) => {
+            const input = document.getElementById(`tr${i+1}`);
+            if(input && parseInt(input.value) === val) { input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9'; }
+            else if (input) { input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+        });
+        if(allCorrect) handleCorrect(); else handleWrong();
+    }
+
+    function renderProbFarm(container) {
+         container.innerHTML = `
+            <div class="bg-pink-50 border-4 border-pink-200 rounded-2xl p-4 sm:p-6">
+                <h3 class="text-2xl font-bold text-pink-800 text-center mb-4">🦆 Farm Calculations</h3>
+                <p class="text-center font-semibold text-gray-700 mb-6">Remember the farm table from the first activity? Goats: 12, Buffalo: 6, Hen: 12, Duck: 8, Dog: 4. Find the answers to the questions.</p>
+                
+                <div class="space-y-4 font-bold text-gray-800 bg-white p-5 rounded-xl shadow-sm border border-pink-100">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span>1. Which animal is the least in number in the Agri-Farm?</span>
+                        <select id="pf1" class="fillbox bg-white w-24">
+                            <option value="">--</option><option value="goat">Goat</option><option value="dog">Dog</option><option value="duck">Duck</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-t pt-4">
+                        <span>2. What is the number of ducks?</span>
+                        <input type="number" id="pf2" class="fillbox w-20">
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-t pt-4">
+                        <span>3. How many types of animals are more in number than buffaloes? (Goat, Hen, Duck)</span>
+                        <input type="number" id="pf3" class="fillbox w-20" placeholder="Count">
+                    </div>
+                     <div class="flex flex-wrap items-center justify-between gap-2 border-t pt-4">
+                        <span class="text-pink-900 text-lg">4. What is the total number of animals? (12+6+12+8+4)</span>
+                        <input type="number" id="pf4" class="fillbox w-24 border-pink-500">
+                    </div>
+                </div>
+
+                <div class="text-center mt-6">
+                    <button class="bg-pink-600 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-pink-700 shadow" onclick="checkProbFarm()">Check Answers</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkProbFarm() {
+        const s1 = document.getElementById('pf1');
+        const i2 = document.getElementById('pf2');
+        const i3 = document.getElementById('pf3');
+        const i4 = document.getElementById('pf4');
+        let allCorrect = true;
+
+        if(s1.value === "dog") { s1.style.borderColor = '#4CAF50'; } else { s1.style.borderColor = '#F44336'; allCorrect = false; }
+        if(parseInt(i2.value) === 8) { i2.style.borderColor = '#4CAF50'; } else { i2.style.borderColor = '#F44336'; allCorrect = false; }
+        if(parseInt(i3.value) === 3) { i3.style.borderColor = '#4CAF50'; } else { i3.style.borderColor = '#F44336'; allCorrect = false; } // 3 types of animals
+        if(parseInt(i4.value) === 42) { i4.style.borderColor = '#4CAF50'; } else { i4.style.borderColor = '#F44336'; allCorrect = false; }
+
+        if(allCorrect) handleCorrect("All answers are correct!"); else handleWrong();
+    }
+
+    function renderWsVehicles(container) {
+         container.innerHTML = `
+            <div class="bg-gray-100 border-4 border-gray-300 rounded-2xl p-4 sm:p-6">
+                <h3 class="text-2xl font-bold text-gray-800 text-center mb-4">🚗 Counting Vehicles</h3>
+                <p class="text-center font-semibold text-gray-700 mb-4">Rahul recorded the number of vehicles passing in front of his house using tally marks. Complete the table.</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse bg-white rounded-xl overflow-hidden shadow-sm font-semibold text-gray-800">
+                        <thead class="bg-gray-200 text-gray-900"><tr><th class="p-3 border-b">Vehicle</th><th class="p-3 border-b">Tally Marks</th><th class="p-3 border-b">Count</th></tr></thead>
+                        <tbody>
+                            <tr class="border-b"><td class="p-3 font-bold">Car</td><td class="p-3">${getTallyHtml(12)}</td><td class="p-3"><input type="number" id="wv1" class="fillbox w-20"></td></tr>
+                            <tr class="border-b"><td class="p-3 font-bold">Auto</td><td class="p-3">${getTallyHtml(8)}</td><td class="p-3"><input type="number" id="wv2" class="fillbox w-20"></td></tr>
+                            <tr class="border-b"><td class="p-3 font-bold">Bus</td><td class="p-3">${getTallyHtml(4)}</td><td class="p-3"><input type="number" id="wv3" class="fillbox w-20"></td></tr>
+                            <tr class="border-b"><td class="p-3 font-bold">Bike</td><td class="p-3">${getTallyHtml(15)}</td><td class="p-3"><input type="number" id="wv4" class="fillbox w-20"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="text-center mt-6">
+                    <button class="bg-gray-700 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-gray-800 shadow" onclick="checkWsVehicles()">Check Answers</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkWsVehicles() {
+        const ans = [12, 8, 4, 15];
+        let allCorrect = true;
+        ans.forEach((val, i) => {
+            const input = document.getElementById(`wv${i+1}`);
+            if(input && parseInt(input.value) === val) { input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9'; }
+            else if (input) { input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+        });
+        if(allCorrect) handleCorrect(); else handleWrong();
+    }
+
+
+    function renderQuiz() {
+        state.quizSubmitted = false;
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = '';
+        document.getElementById('quizScoreBox').classList.add('hidden');
+
+        QUIZ_QUESTIONS.forEach((q, qIndex) => {
+            let html = `
+                <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-orange-500 mb-4">
+                    <p class="text-lg font-bold mb-4 text-gray-800">${qIndex + 1}. ${q.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="qopts_${qIndex}">
+            `;
+            q.options.forEach((opt, oIndex) => {
+                html += `<button class="quiz-opt border-2 border-gray-300 rounded-xl py-3 px-4 font-semibold text-gray-700 hover:bg-orange-50 hover:border-orange-300 transition-colors text-left" data-qi="${qIndex}" data-oi="${oIndex}" onclick="selectQuizOpt(${qIndex}, ${oIndex})">${opt}</button>`;
+            });
+            html += `</div></div>`;
+            container.innerHTML += html;
+        });
+    }
+
+    function selectQuizOpt(qIndex, oIndex) {
+        if(state.quizSubmitted) return;
+        playSound('click');
+        const opts = document.querySelectorAll(`#qopts_${qIndex} .quiz-opt`);
+        opts.forEach(opt => opt.classList.remove('bg-orange-100', 'border-orange-500', 'selected'));
+        const selected = document.querySelector(`#qopts_${qIndex} .quiz-opt[data-oi="${oIndex}"]`);
+        selected.classList.add('bg-orange-100', 'border-orange-500', 'selected');
+    }
+
+    function submitQuiz() {
+        if(state.quizSubmitted) return;
+        
+        let allAnswered = true;
+        QUIZ_QUESTIONS.forEach((q, i) => {
+            if(!document.querySelector(`#qopts_${i} .quiz-opt.selected`)) allAnswered = false;
+        });
+
+        if(!allAnswered) {
+            alert("Please answer all the questions.");
+            return;
+        }
+
+        state.quizSubmitted = true;
+        let score = 0;
+
+        QUIZ_QUESTIONS.forEach((q, qIndex) => {
+            const selected = document.querySelector(`#qopts_${qIndex} .quiz-opt.selected`);
+            const opts = document.querySelectorAll(`#qopts_${qIndex} .quiz-opt`);
+            
+            opts.forEach(opt => {
+                const oi = parseInt(opt.dataset.oi);
+                if (oi === q.ans) {
+                    opt.classList.remove('border-gray-300', 'hover:bg-orange-50');
+                    opt.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                } else if (opt.classList.contains('selected')) {
+                    opt.classList.remove('bg-orange-100', 'border-orange-500');
+                    opt.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                }
+            });
+
+            if (selected && parseInt(selected.dataset.oi) === q.ans) score++;
+        });
+
+        const scoreBox = document.getElementById('quizScoreBox');
+        scoreBox.classList.remove('hidden');
+        scoreBox.innerHTML = `Your Score: <span class="text-3xl text-orange-700 ml-2">${score} / ${QUIZ_QUESTIONS.length}</span>`;
+        
+        if(score >= 4) { playSound('correct'); state.score += 20; updateScore(); } 
+        else { playSound('wrong'); }
+    }
+
+    function renderModelQP() {
+        const container = document.getElementById('modelQPContainer');
+        container.innerHTML = `
+            <div class="text-center mb-8 border-b-2 border-gray-200 pb-4">
+                <h2 class="text-2xl font-extrabold text-blue-800">Model Question Paper</h2>
+                <p class="text-gray-600 font-semibold mt-1">Unit 11 : Pictures Tell Stories</p>
+            </div>
+            <div class="space-y-6">
+                <div><h3 class="font-bold text-lg mb-2">1. Read the tally marks.</h3><p class="ml-4 font-semibold text-gray-700">${getTallyHtml(12)} = <span class="border-b border-black w-12 inline-block"></span></p></div>
+                <div><h3 class="font-bold text-lg mb-2">2. Count from the picture.</h3><p class="ml-4 font-semibold text-gray-700">A smiley face (😊) represents 10 children. How many children do 3 smiley faces (😊😊😊) represent?</p></div>
+                <div><h3 class="font-bold text-lg mb-2">3. Draw tally marks.</h3><p class="ml-4 font-semibold text-gray-700">How would you write the number 17 using tally marks?</p></div>
+            </div>
+            <div class="mt-8 pt-4 border-t-2 border-gray-200">
+                <button class="bg-gray-200 text-gray-800 px-6 py-2 rounded-lg font-bold hover:bg-gray-300" onclick="document.getElementById('mqpAnswers').classList.toggle('hidden')">💡 Show Answers</button>
+                <div id="mqpAnswers" class="hidden mt-4 bg-green-50 border border-green-200 p-4 rounded-lg space-y-2 font-semibold text-green-900">
+                    <p>1. 12 (Two groups of five and two lines)</p>
+                    <p>2. 30 children (3 × 10)</p>
+                    <p>3. ${getTallyHtml(17)} (Three groups of five and two lines)</p>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderUnitQP() {
+        const paper = document.getElementById('unitQPPaper');
+        paper.innerHTML = `
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold underline">Unit Evaluation</h2>
+                <h3 class="text-xl font-semibold mt-1">Mathematics - Class 4 (Pictures Tell Stories)</h3>
+            </div>
+            <div class="flex justify-between font-bold border-b-2 border-black pb-2 mb-6">
+                <span>Name: ........................</span><span>Time: 45 Minutes</span>
+            </div>
+            <div class="space-y-6 text-lg">
+                <div><p class="font-bold">1. Choose the correct answer.</p><p class="ml-4 mt-2">Which of the following tally marks represents 14?</p><p class="ml-6 mt-1">a) ${getTallyHtml(14)} <br>b) ${getTallyHtml(15)} <br>c) ${getTallyHtml(9)}</p></div>
+                <div><p class="font-bold">2. Answer from the table.</p>
+                     <table class="ml-4 mt-2 border-collapse border border-black w-64 text-center">
+                        <tr><th class="border border-black p-1">Color</th><th class="border border-black p-1">Children (⭐ = 5)</th></tr>
+                        <tr><td class="border border-black p-1">Red</td><td class="border border-black p-1">⭐⭐⭐</td></tr>
+                        <tr><td class="border border-black p-1">Blue</td><td class="border border-black p-1">⭐⭐⭐⭐</td></tr>
+                     </table>
+                     <p class="ml-4 mt-2">How many children like blue? How many more children like blue than red?</p>
+                <div class="h-24"></div></div>
+                <div><p class="font-bold">3. Draw tally marks.</p><p class="ml-4 mt-2">Suppose there are 23 children in your class. Draw this number using tally marks.</p><div class="h-24"></div></div>
+            </div>
+        `;
+    }
+
+    function handleCorrect(msg = "The answer is correct!") {
+        playSound('correct');
+        state.score += 10; updateScore();
+        showFeedbackModal('🏅', 'Great!', msg, 'text-orange-800', 'bg-orange-600', 'hover:bg-orange-700');
+    }
+
+    function handleWrong() {
+        playSound('wrong');
+        showFeedbackModal('🤔', 'Oops!', 'Try again once more.', 'text-red-700', 'bg-red-600', 'hover:bg-red-700');
+    }
+
+    function showFeedbackModal(icon, title, msg, titleClass, btnClass, btnHover) {
+        document.getElementById('modalIcon').innerText = icon;
+        const titleEl = document.getElementById('modalTitle');
+        titleEl.innerText = title; titleEl.className = `text-2xl font-extrabold mb-2 ${titleClass}`;
+        document.getElementById('modalMsg').innerText = msg;
+        const btnEl = document.querySelector('#modalContent button');
+        btnEl.className = `${btnClass} text-white px-8 py-2 rounded-full font-bold text-lg transition-colors ${btnHover}`;
+        
+        const modal = document.getElementById('feedbackModal');
+        modal.classList.remove('hidden'); modal.classList.add('flex');
+        const content = document.getElementById('modalContent');
+        setTimeout(() => { content.classList.remove('scale-95'); content.classList.add('scale-100'); }, 10);
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('feedbackModal');
+        const content = document.getElementById('modalContent');
+        content.classList.remove('scale-100'); content.classList.add('scale-95');
+        setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 200);
+    }
+
+    function updateScore() { document.getElementById('valScore').innerText = state.score; }
+    function printPage() { window.print(); }
+
+    window.onload = function() {
+        updateScore();
+        document.body.addEventListener('click', initAudio, { once: true });
+        document.body.addEventListener('touchstart', initAudio, { once: true });
+    };
+</script>
+</body>
+</html>
